@@ -7,6 +7,12 @@ Use PowerShell only when the task specifically needs Windows-native shell behavi
 If you get a permission error such as `cannot open directory '.git': Permission denied`,
 retry with `sandbox_permissions: "require_escalated"` and a narrow justification.
 
+## File Modes
+
+When creating a new file, `chmod -x` to make it not executable, unless it is
+supposed to be (e.g. an executable script with `#!`).
+Leave directories executable.
+
 ## Dangerous Actions
 
 Do not take actions that affect the outside world without explicit permission.
@@ -14,6 +20,13 @@ For example:
 
 * Do not `git push`.
 * Do not write/edit GitHub posts. When I ask for posts, I usually want draft text that I can revise and submit myself.
+
+## Worktree cleanup
+
+Remove temporary and delegated worktrees as soon as they are no longer needed. Before removal,
+verify that no active work depends on them and preserve any uncommitted or otherwise unique work.
+Keep branches/commits and durable review evidence; do not retain large build caches in obsolete
+worktrees. Include this cleanup when finishing or handing off a task.
 
 ## GitHub
 
