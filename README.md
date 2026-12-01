@@ -20,6 +20,10 @@ This repository includes personal skills for:
 - [Lean abstract](skills/lean-abstract/) for readable main results with minimal definitions and bridge proofs.
 - [Proofreading papers](skills/proofread/).
 
+And a few off-the-shelf skills:
+
+- [Chrome DevTools CLI skill](skills/chrome-devtools-cli/) ([upstream source](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/chrome-devtools-cli/SKILL.md) by the Chrome DevTools team). Install the CLI with `npm install -g chrome-devtools-mcp`, then invoke `$chrome-devtools-cli` for on-demand browser debugging.
+
 ## Bootstrap an existing `.codex` directory
 
 ```bash
