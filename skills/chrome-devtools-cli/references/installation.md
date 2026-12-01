@@ -4,7 +4,7 @@ Install the package globally to make the `chrome-devtools` command available. Yo
 
 ```sh
 npm i chrome-devtools-mcp@latest -g
-chrome-devtools status # check if install worked.
+chrome-devtools --version
 ```
 
 ## Troubleshooting

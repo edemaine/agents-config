@@ -9,11 +9,21 @@ The `chrome-devtools-mcp` CLI lets you interact with the browser from your termi
 
 _Note: If this is your very first time using the CLI, see [references/installation.md](references/installation.md) for setup. Installation is a one-time prerequisite and is **not** part of the regular AI workflow._
 
+## Browser Session
+
+**Use the user's existing Chrome session by default.** This preserves their tabs, sign-ins, and extensions and lets them review work in the same window.
+
+- Reuse the connection if the CLI is already attached to the intended Chrome session. If the daemon configuration is unknown, check `chrome-devtools status`. Look for `--auto-connect` in its arguments.
+- If the daemon is absent or configured for a different browser, start it with `chrome-devtools start --autoConnect` before the first page command. A page command can implicitly start a separate, headless Chrome instance. Starting the daemon explicitly replaces any running daemon, so preserve in-progress work before switching.
+- If Chrome reports that remote debugging is disabled, direct the user to paste `chrome://inspect/#remote-debugging` into the address bar of their regular Chrome window and enable **Allow remote debugging for this browser instance**. If Chrome displays a connection prompt, let the user click **Allow**. If the intended session is unavailable, explain the blocker and get the user's agreement before switching to a separate instance.
+
+Use a separate instance when requested or agreed. Use `chrome-devtools start --headless=false` if the user needs to see that window.
+
 ## AI Workflow
 
-1. **Execute**: Run tools directly. If you don't know the target page's ID, run `chrome-devtools list_pages` to find it. The background server starts implicitly; **do not** run `start`/`status`/`stop` before each use.
-2. **Inspect**: Use `chrome-devtools take_snapshot <pageId>` to get an element `<uid>`.
-3. **Act**: Use `chrome-devtools click <pageId> <uid>`, `chrome-devtools fill <pageId> <uid> <value>`, etc. State persists across commands.
+1. **Find the page.** Use `chrome-devtools list_pages` to locate an existing tab before opening a new one. Reuse the established connection for subsequent commands.
+2. **Inspect.** Use `chrome-devtools take_snapshot <pageId>` to get an element `<uid>`.
+3. **Act.** Use `chrome-devtools click <pageId> <uid>`, `chrome-devtools fill <pageId> <uid> <value>`, etc. State persists across commands. When leaving work for review, keep the relevant tabs open and bring the first review tab to the foreground with `chrome-devtools select_page <pageId> --bringToFront true`.
 
 Snapshot example:
 
@@ -201,8 +211,8 @@ chrome-devtools execute_3p_developer_tool 1 "tool_name" --params '{"arg":"val"}'
 ## Service Management
 
 ```bash
-chrome-devtools start   # Start or restart chrome-devtools-mcp
-chrome-devtools start --headless=false # Start with visible browser window
-chrome-devtools status  # Checks if chrome-devtools-mcp is running
-chrome-devtools stop    # Stop chrome-devtools-mcp if any
+chrome-devtools start --autoConnect    # Connect to the user's existing Chrome session
+chrome-devtools start --headless=false # Start a separate, visible Chrome instance
+chrome-devtools status                 # Show the daemon and its startup arguments
+chrome-devtools stop                   # Stop the daemon
 ```
