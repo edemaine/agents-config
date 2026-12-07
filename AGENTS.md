@@ -7,11 +7,14 @@ Use PowerShell only when the task specifically needs Windows-native shell behavi
 If you get a permission error such as `cannot open directory '.git': Permission denied`,
 retry with `sandbox_permissions: "require_escalated"` and a narrow justification.
 
-## File Modes
+## Files
 
 When creating a new file, `chmod -x` to make it not executable, unless it is
 supposed to be (e.g. an executable script with `#!`).
 Leave directories executable.
+
+Prefer `apply_patch` for source edits. Preserve existing line endings,
+encoding, and BOM unless explicitly asked to change them.
 
 ## Dangerous Actions
 
