@@ -7,6 +7,23 @@ npm i chrome-devtools-mcp@latest -g
 chrome-devtools --version
 ```
 
+## Connect to your existing Chrome session
+
+Set `"autoConnect": true` in the Chrome DevTools CLI config. Keep any existing settings.
+
+- Windows uses `%LOCALAPPDATA%\Google\cd4a\config.json`.
+- macOS and Linux use `$XDG_CONFIG_HOME/cd4a/config.json` if `$XDG_CONFIG_HOME` is set to an absolute path. Otherwise use `~/.config/cd4a/config.json`.
+
+For a new config file, create the parent directory and save this JSON.
+
+```json
+{
+  "autoConnect": true
+}
+```
+
+In your regular Chrome window, open `chrome://inspect/#remote-debugging` and enable **Allow remote debugging for this browser instance**. Run `chrome-devtools list_pages` and approve the connection in Chrome when prompted.
+
 ## Troubleshooting
 
 - **Command not found:** If `chrome-devtools` is not recognized, ensure your global npm `bin` directory is in your system's `PATH`. Restart your terminal or source your shell configuration file (e.g., `.bashrc`, `.zshrc`).

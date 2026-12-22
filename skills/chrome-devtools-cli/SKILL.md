@@ -7,14 +7,14 @@ The `chrome-devtools-mcp` CLI lets you interact with the browser from your termi
 
 ## Setup
 
-_Note: If this is your very first time using the CLI, see [references/installation.md](references/installation.md) for setup. Installation is a one-time prerequisite and is **not** part of the regular AI workflow._
+_Note: If this is your very first time using the CLI, see [references/installation.md](references/installation.md) to install the CLI and configure it to use your existing Chrome session. Installation is a one-time prerequisite and is **not** part of the regular AI workflow._
 
 ## Browser Session
 
 **Use the user's existing Chrome session by default.** This preserves their tabs, sign-ins, and extensions and lets them review work in the same window.
 
-- Reuse the connection if the CLI is already attached to the intended Chrome session. If the daemon configuration is unknown, check `chrome-devtools status`. Look for `--auto-connect` in its arguments.
-- If the daemon is absent or configured for a different browser, start it with `chrome-devtools start --autoConnect` before the first page command. A page command can implicitly start a separate, headless Chrome instance. Starting the daemon explicitly replaces any running daemon, so preserve in-progress work before switching.
+- Reuse the default daemon across turns and threads on the same machine and OS account. Run `chrome-devtools list_pages` directly. It starts the daemon if needed and reads `autoConnect` from the Chrome DevTools config. Leave the daemon running after the task.
+- Use `chrome-devtools status` to diagnose a connection. Its arguments list reports launch flags only, so `--auto-connect` may be absent when the config enables it. Reserve `start` and `stop` for an intentional browser switch or daemon restart. An explicit `start` replaces a running daemon and can trigger another Chrome approval.
 - If Chrome reports that remote debugging is disabled, direct the user to paste `chrome://inspect/#remote-debugging` into the address bar of their regular Chrome window and enable **Allow remote debugging for this browser instance**. If Chrome displays a connection prompt, let the user click **Allow**. If the intended session is unavailable, explain the blocker and get the user's agreement before switching to a separate instance.
 
 Use a separate instance when requested or agreed. Use `chrome-devtools start --headless=false` if the user needs to see that window.

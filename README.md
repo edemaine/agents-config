@@ -22,7 +22,7 @@ This repository includes personal skills for:
 
 And a few off-the-shelf skills:
 
-- [Chrome DevTools CLI skill](skills/chrome-devtools-cli/). Modified [Chrome DevTools skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/chrome-devtools-cli/SKILL.md) to use your existing Chrome session by default. Before first use, install the CLI with `npm install -g chrome-devtools-mcp` and enable **Allow remote debugging for this browser instance** in `chrome://inspect/#remote-debugging`.
+- [Chrome DevTools CLI skill](skills/chrome-devtools-cli/). Modified [Chrome DevTools skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/chrome-devtools-cli/SKILL.md) to use your existing Chrome session by default. Before first use, install the CLI with `npm install -g chrome-devtools-mcp` and enable **Allow remote debugging for this browser instance** in `chrome://inspect/#remote-debugging`. The default daemon is shared across threads on the same machine and OS account. Leave it running to reuse the Chrome connection.
 
 ## Bootstrap an existing `.codex` directory
 
